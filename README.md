@@ -85,7 +85,10 @@ Key mechanics:
 
 **Arc Testnet** (chain 5042002):
 
-- **VerdiktFactory (main entry point)** — create your own competition:
+- **Factory configured in [the app](app/lib/factory.ts)** —
+  [`0x29e46eF9C3E2DE095F1Cfe11a3cdD851aA5a2103`](https://testnet.arcscan.app/address/0x29e46eF9C3E2DE095F1Cfe11a3cdD851aA5a2103).
+  Verify the network and address before signing. Use test assets only.
+- Historically documented factory:
   [`0xd01F9Fda58f6AecD303664E4f320152f077810c2`](https://testnet.arcscan.app/address/0xd01F9Fda58f6AecD303664E4f320152f077810c2)
 - Example tournament vault (the one from the demo video):
   [`0x5EbeC44aF0E4EdCbB6Dc43bec32a262A0BadCF81`](https://testnet.arcscan.app/address/0x5EbeC44aF0E4EdCbB6Dc43bec32a262A0BadCF81)

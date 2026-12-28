@@ -1,58 +1,19 @@
-"use client";
-import { questions } from "./meta";
+import SiteHeader from "./SiteHeader";
 import InvestorContact from "./InvestorContact";
-import { useState, useEffect } from "react";
+import {questions, url, title, description, image, alt, graph} from "./meta";
+export const metadata = {
+ title, description, alternates:{canonical:url},
+ openGraph:{title,description,url,type:"website",siteName:"Verdikt",images:[{url:image,width:1200,height:630,alt}]},
+ twitter:{card:"summary_large_image",site:"@verdiktxyz",title,description,images:[{url:image,alt}]},
+  icons: { icon: "/brand/favicon.svg" },
+};
 export default function Landing() {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    function dismiss(e: KeyboardEvent) {
-      if (open && e.key === "Escape") {
-        setOpen(false);
-        document.getElementById("menu")?.focus();
-      }
-    }
-    function outside(e: MouseEvent) {
-      if (!(e.target as Element).closest("header")) setOpen(false);
-    }
-    document.addEventListener("keydown", dismiss);
-    document.addEventListener("click", outside);
-    return () => {
-      document.removeEventListener("keydown", dismiss);
-      document.removeEventListener("click", outside);
-    };
-  }, [open]);
   return (
     <>
-      <header>
-        <a href="#top">
-          <img src="/brand/logo.svg" alt="Verdikt" />
-        </a>
-        <button
-          id="menu"
-          aria-controls="links"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          aria-label="Menu"
-        >
-          {open ? "×" : "☰"}
-        </button>
-        <nav
-          id="links"
-          className={open ? "open" : ""}
-          onClick={() => setOpen(false)}
-        >
-          <a href="#how">How it works</a>
-          <a href="#uses">Use cases</a>
-          <a href="#roadmap">Roadmap</a>
-          <a className="btn" href="#investors">
-            For investors ↗
-          </a>
-          <a className="btn primary" href="/app">
-            Launch App ↗
-          </a>
-        </nav>
-      </header>
-      <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(graph).replace(/</g,"\\u003c")}} />
+      <a className="skip" href="#content">Skip to content</a>
+      <SiteHeader />
+      <main id="content" tabIndex={-1}>
         <section className="hero">
           <div>
             <div className="label">Prize escrow · Arc Testnet prototype</div>
@@ -121,26 +82,26 @@ export default function Landing() {
           <h2>From deposit to withdrawal</h2>
           <div className="grid">
             <article>
-              <img alt="" src="/brand/0.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/0.svg" />
               <h3>Lock the funds</h3>
               <p>
                 The organizer deposits the prize on-chain before entries open.
               </p>
             </article>
             <article>
-              <img alt="" src="/brand/1.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/1.svg" />
               <h3>Sign the ranking</h3>
               <p>Two of three named judges sign the same final ranking.</p>
             </article>
             <article>
-              <img alt="" src="/brand/2.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/2.svg" />
               <h3>Allow challenges</h3>
               <p>
                 Funds stay locked while participants can contest the result.
               </p>
             </article>
             <article>
-              <img alt="" src="/brand/3.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/3.svg" />
               <h3>Claim the prize</h3>
               <p>
                 Once the window closes, winners can withdraw uncontested prizes.
@@ -156,17 +117,17 @@ export default function Landing() {
           <div className="label">04　/　One protocol. Three roles.</div>
           <div className="grid">
             <article>
-              <img alt="" src="/brand/4.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/4.svg" />
               <h3>Organizers</h3>
               <p>Fund the prize and publish the rules, judges and deadlines.</p>
             </article>
             <article>
-              <img alt="" src="/brand/5.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/5.svg" />
               <h3>Judges</h3>
               <p>Review entries and sign the ranking you endorse.</p>
             </article>
             <article>
-              <img alt="" src="/brand/6.svg" />
+              <img loading="lazy" decoding="async" alt="" src="/brand/6.svg" />
               <h3>Participants</h3>
               <p>
                 Check the funds before entering and claim your prize if you win.
@@ -268,18 +229,32 @@ export default function Landing() {
         </section>
 
         <div id="faq"><h2>Questions about Verdikt</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-<section id="investors">
+<section id="investors" aria-labelledby="investment">
           <div className="label">10　/　For investors</div>
-          <h2>
-            <span>Discuss the pilot</span>
-          </h2>
-          <p className="refs">Stage · Testnet prototype &nbsp; / &nbsp; Next step · Organizer pilots</p>
+          <h2 id="investment"><span>Investor overview</span></h2>
+          <p className="thesis">Can a visible prize pool help organizers win entrants’ trust? Verdikt lets entrants check the funds and jury rules before they commit to a competition.</p>
+          <div className="grid">
+            <article>
+              <h3>First customers</h3>
+              <p>We want to work with teams that run recurring judged contests. A hackathon organizer could show entrants a funded vault before registration closes.</p>
+            </article>
+            <article>
+              <h3>Revenue hypothesis</h3>
+              <p>Would organizers pay a fee per funded contest? We plan to compare what they would pay with the cost of helping judges sign results and handling support requests.</p>
+            </article>
+            <article>
+              <h3>Pilot measures</h3>
+              <p>On Arc Testnet, we plan to track time to fund a vault, successful claims and cases that need help. We’ll ask organizers whether they would run a second contest.</p>
+            </article>
+          </div>
+          <p className="refs">Testnet prototype · Pricing has yet to be tested. <a href="#testnet">Inspect the prototype ↑</a></p>
+          <h3>Discuss the pilot</h3>
           <InvestorContact />
         </section>
       </main>
       <footer>
         <a href="#top">
-          <img src="/brand/logo.svg" alt="Verdikt — Back to top" />
+          <img width="614" height="121" src="/brand/logo.svg" alt="Verdikt — Back to top" />
         </a>
         <a href="#faq">FAQ</a><a href="/legal">Legal</a><a href="/privacy">Privacy</a><a href="https://x.com/verdiktxyz">@verdiktxyz</a>
       </footer>

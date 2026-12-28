@@ -23,5 +23,13 @@
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    },
+    "es-toolkit@1.33.0": "^1.53.1",
+    "ws@8.18.0": "^8.22.3",
+    "postcss-selector-parser@6.1.4": "^6.1.6"
   }
 }
