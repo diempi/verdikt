@@ -1,0 +1,297 @@
+"use client";
+import { useState, useRef, useEffect } from "react";
+export default function Landing() {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    function dismiss(e: KeyboardEvent) {
+      if (open && e.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu")?.focus();
+      }
+    }
+    function outside(e: MouseEvent) {
+      if (!(e.target as Element).closest("header")) setOpen(false);
+    }
+    document.addEventListener("keydown", dismiss);
+    document.addEventListener("click", outside);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("click", outside);
+    };
+  }, [open]);
+  return (
+    <>
+      <header>
+        <a href="#top">
+          <img src="/brand/logo.svg" alt="Verdikt" />
+        </a>
+        <button
+          id="menu"
+          aria-controls="links"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+        >
+          {open ? "×" : "☰"}
+        </button>
+        <nav
+          id="links"
+          className={open ? "open" : ""}
+          onClick={() => setOpen(false)}
+        >
+          <a href="#how">How it works</a>
+          <a href="#uses">Use cases</a>
+          <a href="#roadmap">Roadmap</a>
+          <a className="btn" href="#investors">
+            For investors ↗
+          </a>
+          <a className="btn primary" href="/app">
+            Launch App ↗
+          </a>
+        </nav>
+      </header>
+      <main>
+        <section className="hero">
+          <div>
+            <div className="label">Attested payout infrastructure</div>
+            <h1>
+              The jury signs.
+              <br />
+              <span>The money moves.</span>
+            </h1>
+            <p>
+              Verdikt is building a protocol for prize payouts in judged
+              competitions. Organizers lock prize funds on-chain before the
+              competition begins. In this example, two of three designated
+              judges sign the final ranking. Once the challenge period ends,
+              winners can claim their prizes.
+            </p>
+            <div className="actions">
+              <a href="#how" className="btn primary">
+                Explore how it works →
+              </a>
+              <a href="#market" className="btn">
+                Investor overview ↗
+              </a>
+            </div>
+            <p className="small">
+              Designed for judged competitions, from campus challenges to
+              hackathons.
+            </p>
+          </div>
+          <div className="panel">
+            <div className="row">
+              <span className="label">Competition payout</span>
+              <small>Illustration</small>
+            </div>
+            <strong>1,000 USDC</strong>
+            <div className="bar"></div>
+            <div className="row">
+              Funds locked<b>Confirmed</b>
+            </div>
+            <div className="row">
+              Jury signatures<b>2 of 3</b>
+            </div>
+            <div className="row">
+              Challenge period<b>Completed</b>
+            </div>
+            <div className="row">
+              Winner withdrawal<b>Available</b>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="label">02　/　The trust gap</div>
+          <h2>
+            Verdikt doesn’t make organizers honest.
+            <br />
+            <em>It makes them inspectable.</em>
+          </h2>
+          <p>
+            A prize announcement tells entrants what they could win. How can
+            they check that the money is there before they commit their time?
+          </p>
+        </section>
+
+        <section id="how">
+          <div className="label">03　/　How Verdikt works</div>
+          <h2>From deposit to withdrawal</h2>
+          <div className="grid">
+            <article>
+              <img alt="" src="/brand/0.svg" />
+              <h3>Lock the funds</h3>
+              <p>
+                The organizer deposits the prize on-chain before entries open.
+              </p>
+            </article>
+            <article>
+              <img alt="" src="/brand/1.svg" />
+              <h3>Sign the ranking</h3>
+              <p>Two of three named judges sign the same final ranking.</p>
+            </article>
+            <article>
+              <img alt="" src="/brand/2.svg" />
+              <h3>Allow challenges</h3>
+              <p>
+                Funds stay locked while participants can contest the result.
+              </p>
+            </article>
+            <article>
+              <img alt="" src="/brand/3.svg" />
+              <h3>Claim the prize</h3>
+              <p>
+                Once the window closes, winners can withdraw uncontested prizes.
+              </p>
+            </article>
+          </div>
+          <aside>
+            <span className="label">↶ Refund path</span>Depositors could get a
+            refund if a contest is cancelled or a deadline is missed.
+          </aside>
+        </section>
+        <section id="roles">
+          <div className="label">04　/　One protocol. Three roles.</div>
+          <div className="grid">
+            <article>
+              <img alt="" src="/brand/4.svg" />
+              <h3>Organizers</h3>
+              <p>Fund the prize and publish the rules, judges and deadlines.</p>
+            </article>
+            <article>
+              <img alt="" src="/brand/5.svg" />
+              <h3>Judges</h3>
+              <p>Review entries and sign the ranking you endorse.</p>
+            </article>
+            <article>
+              <img alt="" src="/brand/6.svg" />
+              <h3>Participants</h3>
+              <p>
+                Check the funds before entering and claim your prize if you win.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="market">
+          <div className="label">05　/　Pilot strategy</div>
+          <div className="split">
+            <div>
+              <h2>Testing the idea.</h2>
+              <p>
+                Would showing entrants a funded prize pool change who signs up?
+                We plan to test this with competition organizers and compare
+                sign-ups, completed entries and payout times.
+              </p>
+            </div>
+            <figure>
+              <img
+                src="/brand/map.svg"
+                alt="World map without a designated launch market"
+              />
+              <figcaption>Map data · Natural Earth</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="uses">
+          <div className="label">06　/　Where Verdikt fits</div>
+          <div className="split item">
+            <h3>Student competitions</h3>
+            <p>Illustrative example — a student innovation prize in Senegal</p>
+          </div>
+          <div className="split item">
+            <h3>Hackathons</h3>
+            <p>Team awards for a working prototype</p>
+          </div>
+          <div className="split item">
+            <h3>Creative contests</h3>
+            <p>Prizes for a design brief</p>
+          </div>
+          <div className="split item">
+            <h3>Community bounties</h3>
+            <p>Rewards for selected contributions</p>
+          </div>
+          <div className="split item">
+            <h3>Amateur esports</h3>
+            <p>Tournament prizes based on rankings</p>
+          </div>
+        </section>
+        <section id="business">
+          <div className="label">07　/　Business model</div>
+          <div className="split">
+            <h2>Who pays?</h2>
+            <p>
+              One option to test is a fee paid by organizers for each funded
+              competition. Pricing, willingness to pay and operating costs
+              remain open questions.
+            </p>
+          </div>
+        </section>
+        <section id="trust">
+          <div className="label">08　/　Trust & safeguards</div>
+          <div className="split">
+            <h2>What if a contest falls through?</h2>
+            <p>
+              The proposed rules would let depositors reclaim funds after
+              cancellation or a missed deadline. Refund triggers and the process
+              for resolving challenges still need to be defined.
+            </p>
+          </div>
+        </section>
+        <section id="roadmap">
+          <div className="label">09　/　Roadmap & team</div>
+          <div className="grid">
+            <article>
+              <h3>Discovery</h3>
+              <p>Interview organizers, judges and entrants.</p>
+            </article>
+            <article>
+              <h3>Prototype</h3>
+              <p>
+                Test the full payout flow, including disputes and refunds, with
+                simulated funds.
+              </p>
+            </article>
+            <article>
+              <h3>Pilot preparation</h3>
+              <p>
+                Identify pilot partners and confirm who will lead operations and
+                technical review.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="investors">
+          <div className="label">10　/　For investors</div>
+          <h2>
+            <span>Build with Verdikt</span>
+          </h2>
+          <button
+            className="btn primary"
+            id="contact"
+            onClick={() => dialog.current?.showModal()}
+          >
+            Request a conversation ↗
+          </button>
+        </section>
+      </main>
+      <footer>
+        <a href="#top">
+          <img src="/brand/logo.svg" alt="Verdikt — Back to top" />
+        </a>
+        @verdiktxyz
+      </footer>
+      <dialog ref={dialog} aria-label="Investor enquiries">
+        <h3>Investor enquiries</h3>
+        <p>
+          Preview only. The contact channel is pending confirmation. No message
+          will be sent.
+        </p>
+        <form method="dialog">
+          <button className="btn">Close</button>
+        </form>
+      </dialog>
+    </>
+  );
+}

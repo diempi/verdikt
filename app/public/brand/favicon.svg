@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Verdikt"><defs>
+<linearGradient id="left" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="120" y2="145"><stop stop-color="#A342FF"/><stop offset=".48" stop-color="#7656FF"/><stop offset="1" stop-color="#06BFF0"/></linearGradient>
+<linearGradient id="right" gradientUnits="userSpaceOnUse" x1="122" y1="106" x2="214" y2="0"><stop stop-color="#4294FA"/><stop offset="1" stop-color="#00DFCC"/></linearGradient>
+<linearGradient id="letters" gradientUnits="userSpaceOnUse" x1="280" y1="40" x2="414" y2="40"><stop stop-color="#2DB7EF"/><stop offset=".45" stop-color="#00CBBE"/><stop offset="1" stop-color="#00DCCE"/></linearGradient>
+</defs><rect width="256" height="256" rx="48" fill="#0A0E1A"/><g transform="translate(32 66) scale(.877)"><path fill="url(#left)" d="M0 0H41Q50 0 56 11L134 142H91Q85 142 82 136Z"/><path fill="#00BCE6" opacity=".65" d="M108 98 134 142H91Q87 142 84 140Z"/><path fill="url(#right)" d="M118 84 164 9Q169 0 179 0H219L143 126Z"/></g></svg>

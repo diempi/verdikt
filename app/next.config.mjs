@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [{ source: "/", has: [{ type: "query", key: "vault" }], destination: "/app", permanent: false }];
+  },
   webpack: (config) => {
     // wagmi's connector barrel pulls in Coinbase's baseAccount connector, whose
     // optional x402 deps aren't published. We only use the injected connector,

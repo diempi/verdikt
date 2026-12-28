@@ -76,8 +76,8 @@ function TopBar({ showHome }: { showHome: boolean }) {
   const { disconnect } = useDisconnect();
 
   return (
-    <header className="flex items-center justify-between py-6">
-      <div className="flex items-baseline gap-3">
+    <header className="flex flex-wrap items-center justify-between gap-3 py-6">
+      <div className="flex flex-wrap items-baseline gap-3">
         <a href="/" className="no-underline">
           <span className="text-2xl font-bold text-white">Verd</span>
           <span className="text-2xl font-bold text-cyan">ikt</span>
@@ -86,7 +86,7 @@ function TopBar({ showHome }: { showHome: boolean }) {
           THE JURY SIGNS. THE MONEY MOVES.
         </span>
         {showHome && (
-          <a href="/" className="ml-2 text-xs text-mut hover:text-cyan">
+          <a href="/app" className="ml-2 text-xs text-mut hover:text-cyan">
             ← all competitions
           </a>
         )}
@@ -168,7 +168,7 @@ function TournamentList() {
           {[...infos].reverse().map((t) => (
             <li key={t.vault}>
               <a
-                href={`/?vault=${t.vault}`}
+                href={`/app?vault=${t.vault}`}
                 className="flex items-center justify-between py-3 hover:bg-ink/40"
               >
                 <div>
@@ -246,7 +246,7 @@ function CreateTournament() {
       try {
         const ev = decodeEventLog({ abi: factoryAbi, ...log });
         if (ev.eventName === "TournamentCreated") {
-          window.location.href = `/?vault=${(ev.args as { vault: string }).vault}`;
+          window.location.href = `/app?vault=${(ev.args as { vault: string }).vault}`;
           return;
         }
       } catch {
