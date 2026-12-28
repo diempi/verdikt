@@ -34,6 +34,7 @@ export default function InvestorContact() {
     <button className="btn primary" id="contact" onClick={()=>box.current?.showModal()}>
       Request a conversation ↗
     </button>
+    {address && <p className="refs">Prefer direct email? <a href={"mailto:"+address}>{address}</a></p>}
     <dialog ref={box} aria-labelledby="enquiry-title" onClose={()=>setStatus("")}>
       <form method="dialog"><button className="dismiss" aria-label="Close">×</button></form>
       <div className="label">Verdikt / Investors</div>
@@ -50,6 +51,7 @@ export default function InvestorContact() {
       <label>{subject}<textarea ref={draft} rows={5} readOnly value={body}/></label>
       {address ? <p>To <b>{address}</b>. Review and send in your email app.</p> :
         <p>Draft preview only. No recipient is configured. Nothing will be sent.</p>}
+      <p>Drafted locally. <a style={{textDecoration:"underline"}} href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>
       <div className="choices">
         {address && <a className="btn primary" href={link}>Open email app ↗</a>}
         <button className={address?"btn":"btn primary"} onClick={copy}>Copy draft</button>

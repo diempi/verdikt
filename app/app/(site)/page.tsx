@@ -1,4 +1,5 @@
 "use client";
+import { questions } from "./meta";
 import InvestorContact from "./InvestorContact";
 import { useState, useEffect } from "react";
 export default function Landing() {
@@ -54,7 +55,7 @@ export default function Landing() {
       <main>
         <section className="hero">
           <div>
-            <div className="label">Attested payout infrastructure</div>
+            <div className="label">Prize escrow · Arc Testnet prototype</div>
             <h1>
               The jury signs.
               <br />
@@ -71,7 +72,7 @@ export default function Landing() {
               <a href="#how" className="btn primary">
                 Explore how it works →
               </a>
-              <a href="#market" className="btn">
+              <a href="#investors" className="btn">
                 Investor overview ↗
               </a>
             </div>
@@ -186,7 +187,7 @@ export default function Landing() {
             </div>
             <figure>
               <img
-                src="/brand/map.svg"
+                src="/brand/map.svg" width="720" height="320" loading="lazy" decoding="async"
                 alt="World map without a designated launch market"
               />
               <figcaption>Map data · Natural Earth</figcaption>
@@ -232,14 +233,19 @@ export default function Landing() {
           <div className="split">
             <h2>What if a contest falls through?</h2>
             <p>
-              The proposed rules would let depositors reclaim funds after
-              cancellation or a missed deadline. Refund triggers and the process
-              for resolving challenges still need to be defined.
+              If a deadline passes, the vault may allow cancellation depending on its state. Once cancelled, each depositor can claim their own contribution. Refunds require a separate transaction.
             </p>
           </div>
         </section>
-        <section id="roadmap">
-          <div className="label">09　/　Roadmap & team</div>
+        <div className="proof" id="testnet">
+<div className="label">Technical evidence · Arc Testnet</div>
+<h2>Inspect the prototype</h2>
+<p>Each competition has its own prize vault. The prototype uses test USDC on Arc Testnet, chain ID 5042002. The repository documents a two-of-three signing demo and an internal review of an earlier contract version.</p>
+<div className="actions"><a className="btn primary" href="/app">Try the testnet app →</a><a className="btn" href="https://github.com/verdiktxyz/verdikt/tree/10329eb69dc27bfbb0268a32b58d1d3066ce9d83/contracts">Read the contracts ↗</a></div>
+<p className="refs"><a href="https://testnet.arcscan.app/address/0x29e46eF9C3E2DE095F1Cfe11a3cdD851aA5a2103">Factory configured in the app ↗</a> · <a href="https://testnet.arcscan.app/address/0x5EbeC44aF0E4EdCbB6Dc43bec32a262A0BadCF81">Historical demo vault ↗</a></p>
+</div>
+<section id="roadmap">
+          <div className="label">09　/　Pilot roadmap</div>
           <div className="grid">
             <article>
               <h3>Discovery</h3>
@@ -248,8 +254,7 @@ export default function Landing() {
             <article>
               <h3>Prototype</h3>
               <p>
-                Test the full payout flow, including disputes and refunds, with
-                simulated funds.
+                Rehearse disputed results and refund claims with pilot participants using test assets.
               </p>
             </article>
             <article>
@@ -262,11 +267,13 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="investors">
+        <div id="faq"><h2>Questions about Verdikt</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+<section id="investors">
           <div className="label">10　/　For investors</div>
           <h2>
-            <span>Build with Verdikt</span>
+            <span>Discuss the pilot</span>
           </h2>
+          <p className="refs">Stage · Testnet prototype &nbsp; / &nbsp; Next step · Organizer pilots</p>
           <InvestorContact />
         </section>
       </main>
@@ -274,7 +281,7 @@ export default function Landing() {
         <a href="#top">
           <img src="/brand/logo.svg" alt="Verdikt — Back to top" />
         </a>
-        @verdiktxyz
+        <a href="#faq">FAQ</a><a href="/legal">Legal</a><a href="/privacy">Privacy</a><a href="https://x.com/verdiktxyz">@verdiktxyz</a>
       </footer>
     </>
   );
