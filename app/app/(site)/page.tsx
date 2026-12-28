@@ -1,8 +1,8 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import InvestorContact from "./InvestorContact";
+import { useState, useEffect } from "react";
 export default function Landing() {
   const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     function dismiss(e: KeyboardEvent) {
       if (open && e.key === "Escape") {
@@ -267,13 +267,7 @@ export default function Landing() {
           <h2>
             <span>Build with Verdikt</span>
           </h2>
-          <button
-            className="btn primary"
-            id="contact"
-            onClick={() => dialog.current?.showModal()}
-          >
-            Request a conversation ↗
-          </button>
+          <InvestorContact />
         </section>
       </main>
       <footer>
@@ -282,16 +276,6 @@ export default function Landing() {
         </a>
         @verdiktxyz
       </footer>
-      <dialog ref={dialog} aria-label="Investor enquiries">
-        <h3>Investor enquiries</h3>
-        <p>
-          Preview only. The contact channel is pending confirmation. No message
-          will be sent.
-        </p>
-        <form method="dialog">
-          <button className="btn">Close</button>
-        </form>
-      </dialog>
     </>
   );
 }

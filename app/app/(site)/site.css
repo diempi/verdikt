@@ -430,3 +430,14 @@ dialog button {
     font-size: 12px;
   }
 }
+#contact {margin-top:24px}
+#investors dialog {width:510px;max-width:94vw;max-height:92dvh;padding:clamp(16px,4vw,30px);overscroll-behavior:contain}
+body:has(dialog[open]) {overflow:hidden}
+#investors .dismiss {float:right;margin:-10px -8px 0 0;background:none;border:none;width:42px;height:42px;font-size:26px}
+dialog label {display:block;margin:15px 0 6px;font-size:14px}
+dialog select,dialog textarea {display:block;margin-top:6px;color:white;width:100%;border:1px solid #42506d;border-radius:8px;padding:10px;font:16px/1.35 Inter,sans-serif;background:#0a0e1a;resize:vertical}
+dialog textarea[readonly] {font-size:14px;color:#c7d4ee}
+dialog p {font-size:14px;overflow-wrap:anywhere}
+dialog .choices {display:flex;flex-wrap:wrap;gap:10px;margin:15px 0 5px}
+dialog .choices button {margin:0}
+dialog [role=status] {color:var(--cyan)}
