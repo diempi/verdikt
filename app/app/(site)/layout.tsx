@@ -1,7 +1,9 @@
+import {url, title, description, image, alt, graph} from "./meta";
 import "./site.css";
 export const metadata = {
-  title: "Verdikt — The jury signs. The money moves.",
-  description: "A protocol for prize payouts in judged competitions.",
+ title, description, alternates:{canonical:url},
+ openGraph:{title,description,url,type:"website",siteName:"Verdikt",images:[{url:image,width:1200,height:630,alt}]},
+ twitter:{card:"summary_large_image",site:"@verdiktxyz",title,description,images:[{url:image,alt}]},
   icons: { icon: "/brand/favicon.svg" },
 };
 export default function SiteLayout({
@@ -11,7 +13,7 @@ export default function SiteLayout({
 }) {
   return (
     <html lang="en">
-      <body id="top">{children}</body>
+      <body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(graph).replace(/</g,"\\u003c")}} />{children}</body>
     </html>
   );
 }
