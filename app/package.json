@@ -13,7 +13,7 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "viem": "^2.21.0",
-    "wagmi": "^2.12.0"
+    "wagmi": "3.7.12"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -28,7 +28,6 @@
     "next": {
       "postcss": "^8.5.23"
     },
-    "es-toolkit@1.33.0": "^1.53.1",
     "ws@8.18.0": "^8.22.3",
     "postcss-selector-parser@6.1.4": "^6.1.6"
   }

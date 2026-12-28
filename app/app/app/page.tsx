@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  useAccount,
+  useConnection,
   useConnect,
+  useConnectors,
   useDisconnect,
   useReadContract,
   useWriteContract,
@@ -70,10 +71,11 @@ export default function Home() {
 
 function TopBar({ showHome }: { showHome: boolean }) {
   const mounted = useMounted();
-  const { address, isConnected: connected } = useAccount();
+  const { address, isConnected: connected } = useConnection();
   const isConnected = mounted && connected;
-  const { connect, connectors } = useConnect();
-  const { disconnect } = useDisconnect();
+  const { mutate: connect } = useConnect();
+  const connectors = useConnectors();
+  const { mutate: disconnect } = useDisconnect();
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 py-6">
@@ -104,7 +106,7 @@ function TopBar({ showHome }: { showHome: boolean }) {
           onClick={() =>
             connect({ connector: connectors[0], chainId: arcTestnet.id })
           }
-          className="rounded-lg bg-violet px-4 py-2 text-sm font-semibold hover:opacity-90"
+          className="rounded-lg bg-[#583bc3] px-4 py-2 text-sm font-semibold hover:bg-[#4930a8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
         >
           Connect wallet
         </button>
@@ -201,7 +203,7 @@ const SPLIT_PRESETS: Record<string, number[]> = {
 
 function CreateTournament() {
   const mounted = useMounted();
-  const { isConnected } = useAccount();
+  const { isConnected } = useConnection();
   const [name, setName] = useState("");
   const [pool, setPool] = useState("10");
   const [arb1, setArb1] = useState("");
@@ -236,7 +238,7 @@ function CreateTournament() {
   const [bond, setBond] = useState("0.5");
   const [formError, setFormError] = useState<string | null>(null);
 
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading, data: receipt } = useWaitForTransactionReceipt({ hash });
 
   // On success: pull the new vault address out of the TournamentCreated event.
@@ -307,16 +309,16 @@ function CreateTournament() {
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="text-xs text-mut">Competition name</label>
-          <input className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="Lagos Winter Cup / Hackathon Dakar 2026" />
+          <label htmlFor="competition-name" className="text-xs text-mut">Competition name</label>
+          <input id="competition-name" className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="Lagos Winter Cup / Hackathon Dakar 2026" />
         </div>
         <div>
-          <label className="text-xs text-mut">Prize pool (USDC)</label>
-          <input className={field} value={pool} onChange={(e) => setPool(e.target.value)} inputMode="decimal" />
+          <label htmlFor="prize-pool" className="text-xs text-mut">Prize pool (USDC)</label>
+          <input id="prize-pool" className={field} value={pool} onChange={(e) => setPool(e.target.value)} inputMode="decimal" />
         </div>
         <div>
-          <label className="text-xs text-mut">Prize split preset</label>
-          <select
+          <label htmlFor="split-preset" className="text-xs text-mut">Prize split preset</label>
+          <select id="split-preset"
             className={field}
             value={preset}
             onChange={(e) => applyPreset(e.target.value)}
@@ -330,8 +332,8 @@ function CreateTournament() {
         <div className="md:col-span-2">
           <div className="flex items-end gap-3">
             <div>
-              <label className="text-xs text-mut">Paid places (1–8)</label>
-              <input
+              <label htmlFor="paid-places" className="text-xs text-mut">Paid places (1–8)</label>
+              <input id="paid-places"
                 className={field + " w-24"}
                 value={String(pcts.length)}
                 onChange={(e) => setPlaces(e.target.value)}
@@ -345,11 +347,11 @@ function CreateTournament() {
           <div className="mt-2 grid grid-cols-4 gap-2 md:grid-cols-8">
             {pcts.map((p, i) => (
               <div key={i}>
-                <label className="text-xs text-mut">
+                <label htmlFor={`share-${i}`} className="text-xs text-mut">
                   {i + 1}
                   {i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} %
                 </label>
-                <input
+                <input id={`share-${i}`}
                   className={field}
                   value={p}
                   onChange={(e) => setPct(i, e.target.value)}
@@ -360,39 +362,39 @@ function CreateTournament() {
           </div>
         </div>
         <div className="md:col-span-2">
-          <label className="text-xs text-mut">
+          <p id="judge-help" className="text-xs text-mut">
             Judges (arbiters) — 3 wallets, 2 signatures required to attest results.
             Independent from paid places. Pick people your community already
             trusts; the list can never change.
-          </label>
+          </p>
           <div className="mt-1 grid gap-2 md:grid-cols-3">
-            <input className={field} value={arb1} onChange={(e) => setArb1(e.target.value)} placeholder="0x… judge 1" />
-            <input className={field} value={arb2} onChange={(e) => setArb2(e.target.value)} placeholder="0x… judge 2" />
-            <input className={field} value={arb3} onChange={(e) => setArb3(e.target.value)} placeholder="0x… judge 3" />
+            <input aria-label="Judge 1 wallet" aria-describedby="judge-help" className={field} value={arb1} onChange={(e) => setArb1(e.target.value)} placeholder="0x… judge 1" />
+            <input aria-label="Judge 2 wallet" aria-describedby="judge-help" className={field} value={arb2} onChange={(e) => setArb2(e.target.value)} placeholder="0x… judge 2" />
+            <input aria-label="Judge 3 wallet" aria-describedby="judge-help" className={field} value={arb3} onChange={(e) => setArb3(e.target.value)} placeholder="0x… judge 3" />
           </div>
         </div>
         <div>
-          <label className="text-xs text-mut">Funding period (days)</label>
-          <input className={field} value={fundingDays} onChange={(e) => setFundingDays(e.target.value)} inputMode="decimal" />
+          <label htmlFor="funding-days" className="text-xs text-mut">Funding period (days)</label>
+          <input id="funding-days" className={field} value={fundingDays} onChange={(e) => setFundingDays(e.target.value)} inputMode="decimal" />
         </div>
         <div>
-          <label className="text-xs text-mut">Play period (days)</label>
-          <input className={field} value={resolutionDays} onChange={(e) => setResolutionDays(e.target.value)} inputMode="decimal" />
+          <label htmlFor="play-days" className="text-xs text-mut">Play period (days)</label>
+          <input id="play-days" className={field} value={resolutionDays} onChange={(e) => setResolutionDays(e.target.value)} inputMode="decimal" />
         </div>
         <div>
-          <label className="text-xs text-mut">Challenge window (minutes)</label>
-          <input className={field} value={windowMin} onChange={(e) => setWindowMin(e.target.value)} inputMode="decimal" />
+          <label htmlFor="challenge-window" className="text-xs text-mut">Challenge window (minutes)</label>
+          <input id="challenge-window" className={field} value={windowMin} onChange={(e) => setWindowMin(e.target.value)} inputMode="decimal" />
         </div>
         <div>
-          <label className="text-xs text-mut">Challenge bond (USDC)</label>
-          <input className={field} value={bond} onChange={(e) => setBond(e.target.value)} inputMode="decimal" />
+          <label htmlFor="challenge-bond" className="text-xs text-mut">Challenge bond (USDC)</label>
+          <input id="challenge-bond" className={field} value={bond} onChange={(e) => setBond(e.target.value)} inputMode="decimal" />
         </div>
       </div>
 
       <button
         disabled={FACTORY_UNSET || !mounted || !isConnected || isPending || isLoading}
         onClick={submit}
-        className="mt-4 rounded-lg bg-violet px-5 py-2.5 text-sm font-semibold hover:opacity-90 disabled:opacity-40"
+        className="mt-4 rounded-lg bg-[#583bc3] px-5 py-2.5 text-sm font-semibold hover:bg-[#4930a8] disabled:opacity-40"
       >
         {isPending || isLoading ? "Creating…" : "Create competition"}
       </button>
@@ -416,7 +418,7 @@ function CreateTournament() {
 // ─────────────────────────────────────────────────────────────
 function TournamentView({ vault }: { vault: VaultRef }) {
   const mounted = useMounted();
-  const { address, isConnected } = useAccount();
+  const { address, isConnected } = useConnection();
 
   // One eth_call for the whole vault state (public RPCs rate-limit bursts).
   const { data: snap, refetch } = useReadContract({
@@ -665,7 +667,7 @@ function DeadlineCountdown({
 
 /** Shown once a deadline valve is open: the promise "anyone can cancel" as a button. */
 function DeadlineCancel({ vault }: { vault: VaultRef }) {
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
 
   return (
@@ -719,7 +721,7 @@ function ChallengeCountdown({
     return () => clearInterval(t);
   }, []);
 
-  const { writeContract, data: hash, isPending } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending } = useWriteContract();
   const { isSuccess } = useWaitForTransactionReceipt({ hash });
   useEffect(() => {
     if (isSuccess) onElapsed();
@@ -788,7 +790,7 @@ function SponsorPanel({
 }) {
   const [amount, setAmount] = useState("1");
   const [confirmed, setConfirmed] = useState<string | null>(null);
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
 
   useEffect(() => {
@@ -826,7 +828,7 @@ function SponsorPanel({
               chainId: arcTestnet.id,
             })
           }
-          className="flex-1 rounded-lg bg-violet px-4 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-40"
+          className="flex-1 rounded-lg bg-[#583bc3] px-4 py-2 text-sm font-semibold hover:bg-[#4930a8] disabled:opacity-40"
         >
           {isPending || isLoading ? "Depositing…" : "Deposit USDC"}
         </button>
@@ -882,7 +884,7 @@ function WinnerPanel({
     query: { enabled: !!address, refetchInterval: 15000 },
   });
 
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
   const [paidOut, setPaidOut] = useState<string | null>(null);
   useEffect(() => {
@@ -999,7 +1001,7 @@ function AdminPanel({
   onChanged: () => void;
 }) {
   const mounted = useMounted();
-  const { address } = useAccount();
+  const { address } = useConnection();
   const { data: cfg } = useReadContract({
     ...vault,
     functionName: "config",
@@ -1019,7 +1021,7 @@ function AdminPanel({
   const [formError, setFormError] = useState<string | null>(null);
   const [lastRegistered, setLastRegistered] = useState<string | null>(null);
 
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { mutate: writeContract, data: hash, isPending, error } = useWriteContract();
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
   useEffect(() => {
     if (isSuccess) {
@@ -1063,12 +1065,12 @@ function AdminPanel({
 
       {registrationOpen && (
         <div className="mt-3 grid gap-2 md:grid-cols-[1fr_2fr_auto]">
-          <input className={field} value={playerName} onChange={(e) => setPlayerName(e.target.value)} placeholder="Player tag (e.g. alice)" />
-          <input className={field} value={playerWallet} onChange={(e) => setPlayerWallet(e.target.value)} placeholder="0x… payout wallet" />
+          <input aria-label="Player tag" className={field} value={playerName} onChange={(e) => setPlayerName(e.target.value)} placeholder="Player tag (e.g. alice)" />
+          <input aria-label="Payout wallet" className={field} value={playerWallet} onChange={(e) => setPlayerWallet(e.target.value)} placeholder="0x… payout wallet" />
           <button
             disabled={isPending || isLoading}
             onClick={register}
-            className="rounded-lg bg-violet px-4 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-40"
+            className="rounded-lg bg-[#583bc3] px-4 py-2 text-sm font-semibold hover:bg-[#4930a8] disabled:opacity-40"
           >
             {isPending || isLoading ? "Registering…" : "Register player"}
           </button>
@@ -1172,7 +1174,7 @@ function JudgePanel({
   onChanged: () => void;
 }) {
   const mounted = useMounted();
-  const { address } = useAccount();
+  const { address } = useConnection();
   const publicClient = usePublicClient();
 
   const { data: cfg } = useReadContract({
@@ -1214,7 +1216,7 @@ function JudgePanel({
   const [signError, setSignError] = useState<string | null>(null);
   const [myPackage, setMyPackage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const { signTypedDataAsync, isPending: signing } = useSignTypedData();
+  const { mutateAsync: signTypedDataAsync, isPending: signing } = useSignTypedData();
 
   const [pasted, setPasted] = useState("");
   const [collect, setCollect] = useState<{
@@ -1224,7 +1226,7 @@ function JudgePanel({
   }>({ ranked: null, sigs: [], errors: [] });
 
   const {
-    writeContract,
+    mutate: writeContract,
     data: hash,
     isPending: submitting,
     error: submitError,
@@ -1393,11 +1395,11 @@ function JudgePanel({
           <div className="mt-3 grid gap-2 md:grid-cols-3">
             {rankSel.map((sel, i) => (
               <div key={i}>
-                <label className="text-xs text-mut">
+                <label htmlFor={`ranking-${i}`} className="text-xs text-mut">
                   {i + 1}
                   {i === 0 ? "st" : i === 1 ? "nd" : i === 2 ? "rd" : "th"} place
                 </label>
-                <select
+                <select id={`ranking-${i}`}
                   className={field}
                   value={sel}
                   onChange={(e) =>
@@ -1461,10 +1463,10 @@ function JudgePanel({
       )}
 
       <div className="mt-4 border-t border-edge pt-4">
-        <label className="text-xs text-mut">
+        <label htmlFor="signature-packages" className="text-xs text-mut">
           Signature packages — one per line
         </label>
-        <textarea
+        <textarea id="signature-packages"
           value={pasted}
           onChange={(e) => setPasted(e.target.value)}
           rows={3}
@@ -1483,7 +1485,7 @@ function JudgePanel({
           <button
             onClick={submit}
             disabled={!enough || submitting || confirming}
-            className="rounded-lg bg-violet px-4 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-40"
+            className="rounded-lg bg-[#583bc3] px-4 py-2 text-sm font-semibold hover:bg-[#4930a8] disabled:opacity-40"
           >
             {submitting || confirming
               ? "Relaying…"
